@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transaction Response Info</title>
+  <style>
+    body{
+      background-color: #efefef;
+    }
+    
+    .info{
+      width: 600px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid #fff;
+    }
+    
+    .close{
+      margin: 50px 0;
+      color: #aaa;
+    }
+    
+    p, th, td, button, span, i, div, button {
+      font-family: sans-serif;
+      font-size: 16px;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: sans-serif;
+    }
+    
+    .desc{
+      color: #aaa;
+    }
+    
+    #top{
+      border: 1px solid green;
+    }
+
+    #bottomX{
+      position: absolute;
+      bottom: 50px;
+      border: 1px solid red;
+    }
+
+    button{
+      margin: 5px 0;
+      padding: 5px;
+      background-color: #2AC3EF;
+      border: 1px solid #444;
+      color: #fff;
+      font-size: 12px;
+    }
+    
+    td{
+      vertical-align: top;
+    }
+    
+    .item{
+      margin-bottom: 90px;
+    }
+  
+  </style>
+
+</head>
+<body>
+<div class="info">
+    <h2 data-th-text="${status} + '!'"></h2>
+    <p data-th-text="${message}"></p>
+    <p data-th-text="*{statusCode} ? 'Status Code: ' +${statusCode} : ''"></p>
+    <p data-th-text="*{token} ? 'Recurring AuthorizationToken: ' + ${token} : ''"></p>
+    <div data-th-if="${data} != null">
+        <p data-th-text="*{data.merchantAccount} ? 'Merchant Account: ' + ${data.merchantAccount} : ''"></p>
+        <p data-th-text="*{data.payerAccount} ? 'Payer Account: ' + ${data.payerAccount} : ''"></p>
+        <p data-th-text="*{data.reference} ? 'Product Reference: ' + ${data.reference} : ''"></p>
+        <p data-th-text="*{data.country} ? 'Country: ' + ${data.country} : ''"></p>
+        <p data-th-text="*{data.currency} ? 'Currency: ' + ${data.currency} : ''"></p>
+        <p data-th-text="*{data.payerCurrency} ? 'Payer Currency: ' + ${data.payerCurrency} : ''"></p>
+        <p data-th-text="*{data.start} ? 'Start: ' + ${data.start} : ''"></p>
+        <p data-th-text="*{data.expiry} ? 'Expiration: ' + ${data.expiry} : ''"></p>
+        <p data-th-text="*{data.fixAmount} ? 'Fix Amount: ' + ${data.fixAmount} : ''"></p>
+        <p data-th-text="*{data.maxAmount} ? 'Max Amount: ' + ${data.maxAmount} : ''"></p>
+        <p data-th-text="*{data.frequency} ? 'Frequency: ' + ${data.frequency} : ''"></p>
+        <p>  </p>
+        <p data-th-text="*{data.useDroppCredit} ? 'Use Dropp Credit: ' + ${data.useDroppCredit} : ''"></p>
+    </div>
+    <p class="close"> You may now close this window. </p>
+</div>
+</body>
+</html>

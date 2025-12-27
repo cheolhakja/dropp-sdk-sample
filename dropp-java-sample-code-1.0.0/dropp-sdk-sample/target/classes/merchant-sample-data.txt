@@ -1,0 +1,9 @@
+merchant_id,private_key,payment_type,invoice_currency,invoice_amount,product_reference,product_desc,product_thumbnail,product_title,product_type,recurring_frequency,recurring_start,recurring_end,recurring_max_amount
+0.0.12345,302e020100300506032b6570042204208...,recurring,USD,0.10,EXP09762,The Loops,http://localhost:8080/images/loops.png,The Loops,Mystery,HALF_HOURLY,2022-05-16,2022-12-16, 
+0.0.123456,302e020100300506032b6570042204208...,recurring,USD,0.10,EXP0518,The Loops,http://localhost:8080/images/loops.png,The Loops,Mystery,HALF_HOURLY,2022-05-17,2022-07-18, 
+0.0.123456,302e020100300506032b6570042204208...,recurring,USD,0.10,M8409762,The Loops,http://localhost:8080/images/loops.png,The Loops,Mystery,HALF_HOURLY,2022-05-16,2022-05-22, 
+0.0.123456,302e020100300506032b6570042204208...,recurring,USD,0.10,Z0003489,The Loops,http://localhost:8080/images/loops.png,The Loops,Mystery,NONE,2022-05-16,2022-11-22,0.25
+0.0.123456,302e020100300506032b6570042204208...,single,USD,0.10,SKU07321,The Loops,http://localhost:8080/images/loops.png,The Loops,Mystery, , , , 
+0.0.123456,302e020100300506032b6570042204208...,single,HBAR,1.000,HBAR07321,Loops,http://localhost:8080/images/loops.png,The Loops,Mystery, , , , 
+0.0.123456,302e020100300506032b6570042204208...,recurring,HBAR,0.0001,HBX33166,The Loops,http://localhost:8080/images/loops.png,The Loops,Mystery,NONE,2022-05-16,2022-11-22, 
+0.0.123456,302e020100300506032b6570042204208...,recurring,USD,0.10,ART46665,The Loops,http://localhost:8080/images/loops.png,The Loops,Mystery,NONE,2022-05-16,2022-12-10, 

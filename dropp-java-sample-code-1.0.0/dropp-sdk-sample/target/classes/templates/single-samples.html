@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Testing Single Payments</title>
+  <script src="https://merchant.portal.dropp.cc/dropp-sdk/dropp.min.js"
+          type="text/javascript"></script>
+  <style>
+    p, th, td, button, span, i, div, button {
+      font-family: sans-serif;
+      font-size: 16px;
+    }
+    
+    .desc{
+      color: #aaa;
+    }
+    
+    #top{
+      border: 1px solid green;
+    }
+
+    #bottomX{
+      position: absolute;
+      bottom: 50px;
+      border: 1px solid red;
+    }
+
+    button{
+      margin: 5px 0;
+      padding: 5px;
+      background-color: #2AC3EF;
+      border: 1px solid #444;
+      color: #fff;
+      font-size: 12px;
+    }
+    
+    td{
+      vertical-align: top;
+    }
+    
+    .item{
+      margin-bottom: 90px;
+    }
+  
+  </style>
+</head>
+<body>
+<h2>Single Payments</h2>
+<p>Number of Entries: <span data-th-text="${sampleData.size}"># entries</span></p>
+<div data-th-each="row : ${sampleData}" class="item">
+  <div data-th-if="${row.payment_type} == 'single'">
+    <table>
+      <tr>
+        <td>Merchant: <span data-th-text="${row.merchant_id}"></span></td>
+        <td>Invoice Currency: <span data-th-text="${row.invoice_currency}"></span></td>
+      </tr>
+      <tr>
+        <td>Reference: <span data-th-text="${row.product_reference}"></span></td>
+        <td>Invoice Amount: <span data-th-text="${row.invoice_amount}"></span></td>
+      </tr>
+      <tr>
+        <td><img style="max-width:200px;" data-th-attr="src=${row.product_thumbnail}"></td>
+        <td>
+          <span data-th-text="${row.product_title}"></span>
+          (<i data-th-text="${row.product_type}"></i>)<br/>
+          <span class="desc" data-th-text="${row.product_desc}"></span><br/><br/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <button class="dropp-payment" style="padding:5px;"
+                  data-th-attr="data-merchant-id=${row.merchant_id},data-currency=${row.invoice_currency},data-amount=${row.invoice_amount},data-reference=${row.product_reference},data-description=${row.product_desc},data-thumbnail=${row.product_thumbnail},data-title=${row.product_title},data-type=${row.product_type},data-callback-url=${row.callback_url}"
+          >Pay with Dropp
+          </button>
+        </td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr><td style="background-color:#eee;">&nbsp;</td><td style="background-color:#eee;">&nbsp;</td></tr>
+    </table>
+  </div>
+</div>
+
+<div id="bottom" style="display:none;">
+  <textarea id="logs" cols="100" rows="20">logs</textarea>
+</div>
+
+</body>
+</html>
